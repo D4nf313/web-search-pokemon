@@ -1,21 +1,34 @@
-fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
-    .then(res => res.json())
-    .then(data => {
-        const imagen = data.sprites.other["official-artwork"].front_default;
-        console.log(imagen);
-    });
+document
+  .getElementById("search-btn")
+  .addEventListener("click", function (event) {
+    event.preventDefault(); 
+    buscarPokemon();
+  });
 
-document.getElementById("buscar").addEventListener("click", () => {
-    const nombre = document.getElementById("pokemon").value.toLowerCase();
+let pokemonData = null;
 
-fetch(`https://pokeapi.co/api/v2/pokemon/${nombre}`)
-    .then(res => res.json())
-    .then(data => {
-        const imagen = data.sprites.other["official-artwork"].front_default;
-        document.getElementById("imagenPokemon").src = imagen;
+function buscarPokemon() {
+  const nombre = document.getElementById("pokemonInput").value.toLowerCase();
+  const url = `https://pokeapi.co/api/v2/pokemon/${nombre}`;
+
+  fetch(url)
+    .then(function (response) {
+      if (!response.ok) {
+        throw new Error("Pokémon no encontrado");
+      }
+      return response.json();
     })
-    .catch(() => {
-        document.getElementById("imagenPokemon").src = "";
-        alert("Pokémon no encontrado");
+    .then(function (data) {
+      pokemonData = data;
+
+      const resultadosDiv = document.getElementById("resultados");
+      resultadosDiv.innerHTML = `
+            <h2>${data.name.toUpperCase()}</h2>
+            <img src="${data.sprites.front_default}" alt="${data.name}">
+          `;
+    })
+    .catch(function (error) {
+      alert("¡Error! Pokémon no encontrado");
+      console.error(error);
     });
-});
+}
