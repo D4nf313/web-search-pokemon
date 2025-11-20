@@ -1,1 +1,29 @@
+body{
+    background-color: rgb(236, 236, 151);
+}
 
+.form-label{
+    font-size: 30px;
+    font-weight: 500;
+    font-family: cursive;
+}
+
+.btn.btn-primary{
+    background-color: yellowgreen;
+    color: blue;
+}
+
+#resultados{
+    text-align: center;
+}
+
+#pokemonInput{
+  width: 300px;
+  height: 50px;
+  font-size: 20px;
+}
+
+.info{
+  margin-left: 250px;
+  width: 300px;
+}
