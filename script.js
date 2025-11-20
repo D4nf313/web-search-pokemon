@@ -39,7 +39,6 @@ function buscarPokemon() {
         .getElementById("btn-favoritos")
         .addEventListener("click", function (event) {
           event.preventDefault();
-          console.log(23123);
           saveFavorite();
           updateFavoritesList();
         });
@@ -51,7 +50,6 @@ function buscarPokemon() {
 }
 //Función guardar favoritos
 function saveFavorite() {
-  console.log(23);
   if (!pokemonData) {
     alert("Ingresa un Pokémon para guardar.");
     return;
@@ -107,6 +105,6 @@ function btnEliminar() {
     .addEventListener("click", function (event) {
       event.preventDefault();
       localStorage.removeItem("favorites");
-      location.reload(); 
+      location.reload();
     });
 }
