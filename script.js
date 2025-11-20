@@ -32,3 +32,27 @@ function buscarPokemon() {
       console.error(error);
     });
 }
+//Función guardar favoritos
+function saveFavorite() {
+    if (!pokemonData) {
+        alert("Ingresa un Pokémon para guardar.");
+        return;
+    }
+    //guardar favoritos
+    let favoritos = JSON.parse(localStorage.getItem("favorites")) || [];
+    // verificar que no este repetido
+    const exists = favoritos.some(poke => poke.id === pokemonData.id);
+
+    if (exists) {
+        alert("Este Pokémon ya está en favoritos.");
+        return;
+    } else {
+        // añadir al array
+        favoritos.push(pokemonData);
+        //guardar array en localStorage
+        localStorage.setItem("favorites", JSON.stringify(favoritos));
+        //actualizar
+        updateFavoritesList();
+        alert("Pokémon guardado en favoritos");
+    }
+}
